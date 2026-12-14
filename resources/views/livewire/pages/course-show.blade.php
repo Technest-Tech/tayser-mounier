@@ -1,12 +1,12 @@
-<div class="container-app py-10">
-    <div class="grid gap-10 lg:grid-cols-[1fr_360px]">
+<div class="container-app py-8 sm:py-10">
+    <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[1fr_360px] lg:gap-10">
         {{-- Main --}}
-        <div>
+        <div class="order-last lg:order-none">
             <nav class="mb-4 text-sm text-slate-500">
                 <a href="{{ route('courses.index') }}" class="hover:text-brand-700">{{ __('courses.title') }}</a>
                 @if ($course->category)
                     <span class="px-1">/</span>
-                    <span>{{ $course->category->name }}</span>
+                    <span>{{ $course->category->localized('name') }}</span>
                 @endif
             </nav>
 
@@ -18,7 +18,7 @@
                 @endif
             </div>
 
-            <h1 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">{{ $course->title }}</h1>
+            <h1 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">{{ $course->localized('title') }}</h1>
 
             <div class="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-500">
                 <span>{{ __('courses.detail.total_lessons', ['count' => $lessons->count()]) }}</span>
@@ -28,7 +28,7 @@
             <section class="mt-8">
                 <h2 class="text-xl font-extrabold text-slate-900">{{ __('courses.detail.about') }}</h2>
                 <div class="prose prose-slate mt-3 max-w-none whitespace-pre-line text-slate-600">
-                    {{ $course->description }}
+                    {{ $course->localized('description') }}
                 </div>
             </section>
 
@@ -40,7 +40,7 @@
                         <div class="card overflow-hidden">
                             @if ($sectionName)
                                 <div class="border-b border-slate-100 bg-slate-50 px-5 py-3 font-bold text-slate-800">
-                                    {{ $sectionName }}
+                                    {{ $sectionLessons->first()?->localized('section') ?? $sectionName }}
                                 </div>
                             @endif
                             <ul class="divide-y divide-slate-100">
@@ -63,7 +63,7 @@
                                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 00-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                                 @endif
                                             </span>
-                                            <span class="flex-1 text-slate-700">{{ $lesson->title }}</span>
+                                            <span class="flex-1 text-slate-700">{{ $lesson->localized('title') }}</span>
                                             @if (! $course->is_free && $lesson->is_preview)
                                                 <span class="badge bg-emerald-50 text-emerald-700">{{ __('courses.detail.preview_available') }}</span>
                                             @endif
@@ -81,13 +81,13 @@
         </div>
 
         {{-- Sidebar / purchase card --}}
-        <aside class="lg:sticky lg:top-24 lg:self-start">
+        <aside class="order-first lg:order-none lg:sticky lg:top-24 lg:self-start">
             <div class="card overflow-hidden">
                 <div class="aspect-video w-full overflow-hidden bg-gradient-to-br from-brand-500 to-brand-800">
                     @if ($course->thumbnail)
                         <img
                             src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($course->thumbnail) }}"
-                            alt="{{ $course->title }}"
+                            alt="{{ $course->localized('title') }}"
                             class="h-full w-full object-cover"
                         >
                     @endif
@@ -161,7 +161,7 @@
 
                         @if(config('services.whatsapp.number'))
                             <a
-                                href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode(__('codes.whatsapp_subscribe_message', ['course' => $course->title])) }}"
+                                href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode(__('codes.whatsapp_subscribe_message', ['course' => $course->localized('title')])) }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style="background-color:#25D366"
@@ -173,7 +173,7 @@
                             </a>
 
                             <a
-                                href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode(__('codes.whatsapp_message', ['course' => $course->title])) }}"
+                                href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode(__('codes.whatsapp_message', ['course' => $course->localized('title')])) }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="text-center text-sm font-semibold text-emerald-700 hover:text-emerald-800 w-full"

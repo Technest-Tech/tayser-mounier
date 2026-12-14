@@ -58,6 +58,6 @@ class Home extends Component
             'studentsCount' => $students !== null && $students !== ''
                 ? (int) $students
                 : Enrollment::distinct('user_id')->count('user_id'),
-        ])->title(Setting::get('site_title', __('messages.app_name')));
+        ])->title(Setting::getLocalized('site_title', __('messages.app_name')));
     }
 }

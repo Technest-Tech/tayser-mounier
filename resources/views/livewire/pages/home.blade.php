@@ -8,31 +8,31 @@
 
         <div @class([
             'container-app relative',
-            'py-20 sm:py-28' => $announcements->isEmpty(),
-            'py-12 sm:py-20' => $announcements->isNotEmpty(),
+            'py-14 sm:py-28' => $announcements->isEmpty(),
+            'py-8 sm:py-20' => $announcements->isNotEmpty(),
         ])>
             <div @class(['grid items-center gap-10 lg:grid-cols-2 lg:gap-12' => $announcements->isNotEmpty()])>
                 <div class="max-w-2xl">
                     <span class="eyebrow">
                         <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent-400"></span>
-                        {{ \App\Models\Setting::get('hero_eyebrow', __('messages.home.eyebrow')) }}
+                        {{ \App\Models\Setting::getLocalized('hero_eyebrow', __('messages.home.eyebrow')) }}
                     </span>
 
-                    <h1 class="mt-6 py-2 text-4xl font-extrabold leading-[1.6] text-white sm:text-5xl sm:leading-[1.4]">
-                        {{ \App\Models\Setting::get('hero_title', __('messages.home.hero_title')) }}
+                    <h1 class="mt-5 py-1 text-3xl font-extrabold leading-snug text-white sm:mt-6 sm:py-2 sm:text-5xl sm:leading-[1.4]">
+                        {{ \App\Models\Setting::getLocalized('hero_title', __('messages.home.hero_title')) }}
                     </h1>
-                    <p class="mt-5 text-lg leading-relaxed text-brand-100">
-                        {{ \App\Models\Setting::get('hero_subtitle', __('messages.home.hero_subtitle')) }}
+                    <p class="mt-4 text-base leading-relaxed text-brand-100 sm:mt-5 sm:text-lg">
+                        {{ \App\Models\Setting::getLocalized('hero_subtitle', __('messages.home.hero_subtitle')) }}
                     </p>
 
-                    <div class="mt-8 flex flex-wrap gap-3">
+                    <div class="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
                         @if ($showCourses)
-                            <a href="{{ route('courses.index') }}" class="btn-accent px-6 py-3 text-base shadow-lg shadow-accent-600/30">
-                                {{ \App\Models\Setting::get('hero_button_text', __('messages.home.browse_courses')) }}
+                            <a href="{{ route('courses.index') }}" class="btn-accent w-full px-6 py-3 text-base shadow-lg shadow-accent-600/30 sm:w-auto">
+                                {{ \App\Models\Setting::getLocalized('hero_button_text', __('messages.home.browse_courses')) }}
                             </a>
                         @endif
                         @guest
-                            <a href="{{ route('register') }}" class="btn px-6 py-3 text-base bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20">
+                            <a href="{{ route('register') }}" class="btn w-full px-6 py-3 text-base bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20 sm:w-auto">
                                 {{ __('messages.nav.register') }}
                             </a>
                         @endguest
@@ -48,14 +48,14 @@
             </div>
 
             {{-- Stats --}}
-            <dl class="mt-14 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15">
+            <dl class="mt-10 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15 sm:mt-14">
                 @foreach ([
                     ['value' => $coursesCount, 'label' => __('messages.home.stats.courses')],
                     ['value' => $lessonsCount, 'label' => __('messages.home.stats.lessons')],
                     ['value' => $studentsCount, 'label' => __('messages.home.stats.students')],
                 ] as $stat)
-                    <div class="bg-white/5 px-4 py-5 text-center backdrop-blur">
-                        <dt class="text-3xl font-extrabold text-white sm:text-4xl">
+                    <div class="bg-white/5 px-2 py-4 text-center backdrop-blur sm:px-4 sm:py-5">
+                        <dt class="text-2xl font-extrabold text-white sm:text-4xl">
                             {{ number_format($stat['value']) }}<span class="text-accent-400">+</span>
                         </dt>
                         <dd class="mt-1 text-xs font-semibold text-brand-200 sm:text-sm">{{ $stat['label'] }}</dd>

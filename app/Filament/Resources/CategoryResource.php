@@ -39,6 +39,10 @@ class CategoryResource extends Resource
                     ->label(__('admin.name'))
                     ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('name_en')
+                    ->label(__('admin.name').' ('.__('admin.lang_en').')')
+                    ->helperText(__('admin.translation_hint'))
+                    ->maxLength(255),
                 Forms\Components\TextInput::make('slug')
                     ->label(__('admin.slug'))
                     ->helperText(__('admin.slug_hint'))

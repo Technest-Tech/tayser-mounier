@@ -27,6 +27,8 @@ return [
     'revoke_access' => 'Revoke access',
 
     // Common fields
+    'lang_en' => 'English',
+    'translation_hint' => 'Leave blank to show the Arabic text to English visitors.',
     'name' => 'Name',
     'title' => 'Title',
     'slug' => 'Slug',

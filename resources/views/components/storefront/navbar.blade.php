@@ -1,6 +1,6 @@
 @php
     $siteLogo  = \App\Models\Setting::get('site_logo');
-    $siteTitle = \App\Models\Setting::get('site_title', __('messages.app_name'));
+    $siteTitle = \App\Models\Setting::getLocalized('site_title', __('messages.app_name'));
 
     // Home + the tabs the admin has switched on (Settings → تبويبات الموقع).
     $navItems = ['home' => ['route' => 'home', 'label' => __('messages.nav.home')]]
@@ -13,15 +13,15 @@
     x-data="{ open: false }"
     class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur"
 >
-    <nav class="container-app flex h-24 items-center justify-between gap-4">
+    <nav class="container-app flex h-20 items-center justify-between gap-3 sm:h-24 sm:gap-4">
         {{-- Brand --}}
         <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5">
             @if ($siteLogo)
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogo) }}" alt="{{ $siteTitle }}" class="h-16 w-16 shrink-0 rounded-lg object-contain">
+                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogo) }}" alt="{{ $siteTitle }}" class="h-12 w-12 shrink-0 rounded-lg object-contain sm:h-16 sm:w-16">
             @else
-                <span class="brand-mark h-16 w-16 shrink-0 text-2xl">ت</span>
+                <span class="brand-mark h-12 w-12 shrink-0 text-xl sm:h-16 sm:w-16 sm:text-2xl">ت</span>
             @endif
-            <span class="truncate text-xl font-extrabold tracking-tight text-slate-900">{{ $siteTitle }}</span>
+            <span class="truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">{{ $siteTitle }}</span>
         </a>
 
         {{-- Desktop links (wide screens; the menu button covers the rest) --}}
@@ -41,7 +41,7 @@
         </div>
 
         {{-- Right side --}}
-        <div class="flex shrink-0 items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1 sm:gap-2">
             <x-locale-switcher />
 
             @auth
@@ -84,7 +84,18 @@
     </nav>
 
     {{-- Dropdown menu (below xl) --}}
-    <div x-show="open" x-cloak @click.outside="open = false" class="border-t border-slate-200 bg-white xl:hidden">
+    <div
+        x-show="open"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="-translate-y-2 opacity-0"
+        x-transition:enter-end="translate-y-0 opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="translate-y-0 opacity-100"
+        x-transition:leave-end="-translate-y-2 opacity-0"
+        class="border-t border-slate-200 bg-white shadow-lg xl:hidden"
+        @click.outside="open = false"
+    >
         <div class="container-app flex flex-col gap-0.5 py-3">
             @foreach ($navItems as $item)
                 <a

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\CourseStatus;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,12 +14,15 @@ use Illuminate\Support\Str;
 class Course extends Model
 {
     use HasFactory;
+    use HasTranslations;
 
     protected $fillable = [
         'category_id',
         'title',
+        'title_en',
         'slug',
         'description',
+        'description_en',
         'thumbnail',
         'price',
         'price_usd',
@@ -107,7 +111,9 @@ class Course extends Model
 
         return $query->where(function (Builder $q) use ($term) {
             $q->where('title', 'like', "%{$term}%")
-                ->orWhere('description', 'like', "%{$term}%");
+                ->orWhere('title_en', 'like', "%{$term}%")
+                ->orWhere('description', 'like', "%{$term}%")
+                ->orWhere('description_en', 'like', "%{$term}%");
         });
     }
 

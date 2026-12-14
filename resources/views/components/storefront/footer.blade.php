@@ -1,6 +1,6 @@
 @php
     $siteLogo  = \App\Models\Setting::get('site_logo');
-    $siteTitle = \App\Models\Setting::get('site_title', __('messages.app_name'));
+    $siteTitle = \App\Models\Setting::getLocalized('site_title', __('messages.app_name'));
     $about     = \App\Models\Setting::get('footer_about') ?: __('messages.tagline');
 
     // Social pages and contact details from Settings → الفوتر والتواصل.

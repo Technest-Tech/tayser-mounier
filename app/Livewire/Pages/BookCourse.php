@@ -125,6 +125,6 @@ class BookCourse extends Component
         return view('livewire.pages.book-course', [
             'intro' => Setting::get('book_course_intro') ?: __('pages.book_course.default_intro'),
             'programs' => TrainingProgram::query()->active()->ordered()->get(),
-        ])->title(__('pages.book_course.title').' | '.Setting::get('site_title', __('messages.app_name')));
+        ])->title(__('pages.book_course.title').' | '.Setting::getLocalized('site_title', __('messages.app_name')));
     }
 }

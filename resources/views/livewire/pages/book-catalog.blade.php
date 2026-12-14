@@ -4,9 +4,23 @@
         <p class="mt-2 text-slate-500">{{ __('books.subtitle') }}</p>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-[260px_1fr]">
+    <div class="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
         {{-- Filters --}}
-        <aside class="space-y-6">
+        <aside x-data="{ filters: false }" class="space-y-4">
+            {{-- Mobile toggle --}}
+            <button
+                type="button"
+                @click="filters = !filters"
+                class="btn-outline flex w-full items-center justify-between lg:hidden"
+            >
+                <span class="flex items-center gap-2">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6h16.5M6 12h12m-9 6h6"/></svg>
+                    {{ __('messages.common.filter') }}
+                </span>
+                <svg class="h-4 w-4 transition-transform" :class="filters && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+
+            <div x-show="filters" x-cloak class="space-y-6 lg:!block">
             {{-- Search --}}
             <div>
                 <label class="mb-1.5 block text-sm font-bold text-slate-700">{{ __('messages.common.search') }}</label>
@@ -48,7 +62,7 @@
                             wire:click="$set('category', '{{ $cat->slug }}')"
                             class="block w-full rounded-lg px-3 py-1.5 text-start text-sm {{ $category === $cat->slug ? 'bg-brand-50 font-bold text-brand-700' : 'text-slate-600 hover:bg-slate-100' }}"
                         >
-                            {{ $cat->name }}
+                            {{ $cat->localized('name') }}
                         </button>
                     @endforeach
                 </div>
@@ -57,6 +71,7 @@
             <button wire:click="clearFilters" class="btn-ghost text-sm">
                 ✕ {{ __('messages.common.filter') }}: {{ __('messages.common.all') }}
             </button>
+            </div>
         </aside>
 
         {{-- Results --}}

@@ -18,6 +18,6 @@ class ArticleIndex extends Component
     {
         return view('livewire.pages.article-index', [
             'articles' => Article::query()->published()->latestFirst()->paginate(9),
-        ])->title(__('pages.articles.title').' | '.Setting::get('site_title', __('messages.app_name')));
+        ])->title(__('pages.articles.title').' | '.Setting::getLocalized('site_title', __('messages.app_name')));
     }
 }

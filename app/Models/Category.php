@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,8 +11,9 @@ use Illuminate\Support\Str;
 class Category extends Model
 {
     use HasFactory;
+    use HasTranslations;
 
-    protected $fillable = ['name', 'slug'];
+    protected $fillable = ['name', 'name_en', 'slug'];
 
     protected static function booted(): void
     {

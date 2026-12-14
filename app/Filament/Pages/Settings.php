@@ -28,9 +28,10 @@ class Settings extends Page implements HasForms
     /** Plain settings saved as-is. */
     protected const KEYS = [
         // Identity & colours
-        'primary_color', 'secondary_color', 'site_logo', 'site_title',
+        'primary_color', 'secondary_color', 'site_logo', 'site_title', 'site_title_en',
         // Homepage hero
         'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_button_text',
+        'hero_eyebrow_en', 'hero_title_en', 'hero_subtitle_en', 'hero_button_text_en',
         'stat_courses', 'stat_lessons', 'stat_students',
         // Biography page
         'about_photo', 'about_name', 'about_headline', 'about_body',
@@ -117,6 +118,9 @@ class Settings extends Page implements HasForms
                             ->label('اسم الموقع')
                             ->helperText('يظهر بجوار الشعار وفي عنوان المتصفح.')
                             ->required(),
+                        Forms\Components\TextInput::make('site_title_en')
+                            ->label('اسم الموقع (بالإنجليزية)')
+                            ->helperText('اتركه فارغاً لعرض الاسم الافتراضي للزوار الإنجليز.'),
                     ])
                     ->columns(2),
             ]);
@@ -135,23 +139,34 @@ class Settings extends Page implements HasForms
                     )),
 
                 Forms\Components\Section::make('نص الترحيب')
-                    ->description('النصوص الظاهرة في أعلى الصفحة الرئيسية.')
+                    ->description('النصوص الظاهرة في أعلى الصفحة الرئيسية. الحقول الإنجليزية اختيارية — اتركها فارغة لعرض النص الافتراضي للزوار الإنجليز.')
                     ->schema([
                         Forms\Components\TextInput::make('hero_eyebrow')
                             ->label('النص التمهيدي')
                             ->required(),
+                        Forms\Components\TextInput::make('hero_eyebrow_en')
+                            ->label('النص التمهيدي (بالإنجليزية)'),
                         Forms\Components\TextInput::make('hero_button_text')
                             ->label('نص الزر الرئيسي')
                             ->required(),
+                        Forms\Components\TextInput::make('hero_button_text_en')
+                            ->label('نص الزر الرئيسي (بالإنجليزية)'),
                         Forms\Components\TextInput::make('hero_title')
                             ->label('العنوان الرئيسي')
                             ->columnSpanFull()
                             ->required(),
+                        Forms\Components\TextInput::make('hero_title_en')
+                            ->label('العنوان الرئيسي (بالإنجليزية)')
+                            ->columnSpanFull(),
                         Forms\Components\Textarea::make('hero_subtitle')
                             ->label('العنوان الفرعي')
                             ->rows(3)
                             ->columnSpanFull()
                             ->required(),
+                        Forms\Components\Textarea::make('hero_subtitle_en')
+                            ->label('العنوان الفرعي (بالإنجليزية)')
+                            ->rows(3)
+                            ->columnSpanFull(),
                     ])
                     ->columns(2),
 

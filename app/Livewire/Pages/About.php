@@ -17,7 +17,7 @@ class About extends Component
 {
     public function render(): View
     {
-        $siteTitle = Setting::get('site_title', __('messages.app_name'));
+        $siteTitle = Setting::getLocalized('site_title', __('messages.app_name'));
         $photo = Setting::get('about_photo');
 
         return view('livewire.pages.about', [

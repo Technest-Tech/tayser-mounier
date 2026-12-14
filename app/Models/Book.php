@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BookStatus;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,13 +13,17 @@ use Illuminate\Support\Str;
 class Book extends Model
 {
     use HasFactory;
+    use HasTranslations;
 
     protected $fillable = [
         'category_id',
         'title',
+        'title_en',
         'slug',
         'author',
+        'author_en',
         'description',
+        'description_en',
         'cover',
         'file',
         'sample',
@@ -86,8 +91,11 @@ class Book extends Model
 
         return $query->where(function (Builder $q) use ($term) {
             $q->where('title', 'like', "%{$term}%")
+                ->orWhere('title_en', 'like', "%{$term}%")
                 ->orWhere('author', 'like', "%{$term}%")
-                ->orWhere('description', 'like', "%{$term}%");
+                ->orWhere('author_en', 'like', "%{$term}%")
+                ->orWhere('description', 'like', "%{$term}%")
+                ->orWhere('description_en', 'like', "%{$term}%");
         });
     }
 
