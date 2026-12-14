@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsureSectionVisible;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Re-check section visibility on Livewire updates (pagination, form
+        // submits), not only on the first page load.
+        Livewire::addPersistentMiddleware([
+            EnsureSectionVisible::class,
+        ]);
     }
 }

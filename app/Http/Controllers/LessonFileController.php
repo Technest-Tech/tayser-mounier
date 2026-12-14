@@ -53,10 +53,10 @@ class LessonFileController extends Controller
         abort_unless($course->isPublished(), 404);
         abort_unless($lesson->course_id === $course->id, 404);
 
-        // Free preview lessons are open to everyone (including guests); all
-        // other files require a signed-in user with a free course or enrollment.
+        // Free courses and preview lessons are open to everyone, guests
+        // included; other lessons of a paid course require an enrollment.
         abort_unless(
-            $lesson->is_preview || (auth()->check() && ($course->is_free || auth()->user()->isEnrolledIn($course))),
+            $lesson->is_preview || $course->is_free || (auth()->check() && auth()->user()->isEnrolledIn($course)),
             403,
         );
 

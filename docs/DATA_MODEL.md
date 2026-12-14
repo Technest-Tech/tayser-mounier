@@ -97,6 +97,31 @@ once.
 
 Unique composite index on `(user_id, lesson_id)`.
 
+### announcements
+Homepage hero cards (admin → إعلانات الواجهة). `badge`, `title`, `body`,
+`media_type` (`none` \| `image` \| `video` \| `youtube`), `image`, `video`,
+`youtube_id`, `button_text`, `button_url`, `is_active`, `sort_order`.
+
+### articles
+`title`, `slug` (unique, Arabic-friendly), `excerpt`, `cover`, `body` (HTML,
+sanitized on output), `is_published`, `published_at` (future = scheduled).
+
+### training_programs
+Courses institutions can book (احجز دورتك), separate from `courses`. `title`,
+`summary`, `image`, `topics` (JSON list of outline points), `duration`,
+`audience`, `is_active`, `sort_order`.
+
+### course_requests
+Booking requests from the public form. `training_program_id` (null on delete),
+`program_title` (snapshot), `organization`, `contact_name`, `phone`, `email`,
+`attendees`, `message`, `status` (`new` \| `contacted` \| `closed`),
+`admin_notes`.
+
+### settings
+Key/value store. Besides branding and hero texts it holds tab visibility
+(`nav_show_*`, see `App\Support\SiteSections`), the biography (`about_*`), the
+booking intro, and footer links (`social_*`, `contact_*`).
+
 ## Relationships
 - `Category` hasMany `Course`
 - `Course` belongsTo `Category`; hasMany `Lesson`, `AccessCode`, `Enrollment`

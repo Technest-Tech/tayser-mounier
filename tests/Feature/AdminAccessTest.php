@@ -37,6 +37,21 @@ class AdminAccessTest extends TestCase
         $this->actingAs($admin)->get('/admin/access-codes')->assertSuccessful();
     }
 
+    public function test_site_content_pages_render_for_admins(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        foreach ([
+            '/admin/settings',
+            '/admin/announcements', '/admin/announcements/create',
+            '/admin/articles', '/admin/articles/create',
+            '/admin/training-programs', '/admin/training-programs/create',
+            '/admin/course-requests',
+        ] as $url) {
+            $this->actingAs($admin)->get($url)->assertSuccessful();
+        }
+    }
+
     public function test_admin_can_generate_a_batch_of_codes(): void
     {
         $admin = User::factory()->admin()->create();

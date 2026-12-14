@@ -1,34 +1,47 @@
+@php
+    $siteLogo  = \App\Models\Setting::get('site_logo');
+    $siteTitle = \App\Models\Setting::get('site_title', __('messages.app_name'));
+
+    // Home + the tabs the admin has switched on (Settings → تبويبات الموقع).
+    $navItems = ['home' => ['route' => 'home', 'label' => __('messages.nav.home')]]
+        + \App\Support\SiteSections::navItems();
+
+    $isActive = fn (string $route) => request()->routeIs($route) || request()->routeIs(\Illuminate\Support\Str::before($route, '.').'.*');
+@endphp
+
 <header
     x-data="{ open: false }"
     class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur"
 >
     <nav class="container-app flex h-24 items-center justify-between gap-4">
         {{-- Brand --}}
-        @php
-            $siteLogo  = \App\Models\Setting::get('site_logo');
-            $siteTitle = \App\Models\Setting::get('site_title', __('messages.app_name'));
-        @endphp
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+        <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5">
             @if ($siteLogo)
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogo) }}" alt="{{ $siteTitle }}" class="h-16 w-16 rounded-lg object-contain">
+                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogo) }}" alt="{{ $siteTitle }}" class="h-16 w-16 shrink-0 rounded-lg object-contain">
             @else
-                <span class="brand-mark h-16 w-16 text-2xl">ت</span>
+                <span class="brand-mark h-16 w-16 shrink-0 text-2xl">ت</span>
             @endif
-            <span class="text-xl font-extrabold tracking-tight text-slate-900">{{ $siteTitle }}</span>
+            <span class="truncate text-xl font-extrabold tracking-tight text-slate-900">{{ $siteTitle }}</span>
         </a>
 
-        {{-- Desktop links --}}
-        <div class="hidden items-center gap-1 md:flex">
-            <a href="{{ route('home') }}" class="btn-ghost">{{ __('messages.nav.home') }}</a>
-            <a href="{{ route('courses.index') }}" class="btn-ghost">{{ __('messages.nav.courses') }}</a>
-            <a href="{{ route('books.index') }}" class="btn-ghost">{{ __('messages.nav.books') }}</a>
+        {{-- Desktop links (wide screens; the menu button covers the rest) --}}
+        <div class="hidden items-center gap-0.5 xl:flex">
+            @foreach ($navItems as $item)
+                <a
+                    href="{{ route($item['route']) }}"
+                    @class([
+                        'btn-ghost px-3.5',
+                        'bg-brand-50 text-brand-700 hover:bg-brand-50' => $isActive($item['route']),
+                    ])
+                >{{ $item['label'] }}</a>
+            @endforeach
             @auth
-                <a href="{{ route('my-courses') }}" class="btn-ghost">{{ __('messages.nav.my_courses') }}</a>
+                <a href="{{ route('my-courses') }}" @class(['btn-ghost px-3.5', 'bg-brand-50 text-brand-700 hover:bg-brand-50' => request()->routeIs('my-courses')])>{{ __('messages.nav.my_courses') }}</a>
             @endauth
         </div>
 
         {{-- Right side --}}
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
             <x-locale-switcher />
 
             @auth
@@ -58,34 +71,48 @@
                 <a href="{{ route('register') }}" class="btn-primary hidden md:inline-flex">{{ __('messages.nav.register') }}</a>
             @endauth
 
-            {{-- Mobile toggle --}}
-            <button @click="open = !open" class="btn-ghost md:hidden" aria-label="Menu">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            {{-- Menu toggle --}}
+            <button @click="open = !open" class="btn-ghost px-3 xl:hidden" aria-label="Menu" :aria-expanded="open.toString()">
+                <svg x-show="! open" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg x-show="open" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
     </nav>
 
-    {{-- Mobile menu --}}
-    <div x-show="open" x-cloak class="border-t border-slate-200 bg-white md:hidden">
-        <div class="container-app flex flex-col py-2">
-            <a href="{{ route('home') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.home') }}</a>
-            <a href="{{ route('courses.index') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.courses') }}</a>
-            <a href="{{ route('books.index') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.books') }}</a>
+    {{-- Dropdown menu (below xl) --}}
+    <div x-show="open" x-cloak @click.outside="open = false" class="border-t border-slate-200 bg-white xl:hidden">
+        <div class="container-app flex flex-col gap-0.5 py-3">
+            @foreach ($navItems as $item)
+                <a
+                    href="{{ route($item['route']) }}"
+                    @class([
+                        'rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-slate-50',
+                        'bg-brand-50 text-brand-700' => $isActive($item['route']),
+                    ])
+                >{{ $item['label'] }}</a>
+            @endforeach
             @auth
-                <a href="{{ route('my-courses') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.my_courses') }}</a>
-                @if (auth()->user()->isAdmin())
-                    <a href="/admin" class="py-2 text-sm font-semibold">{{ __('messages.nav.admin') }}</a>
-                @endif
-                <a href="{{ route('profile') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.profile') }}</a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="py-2 text-start text-sm font-semibold text-rose-600">{{ __('messages.nav.logout') }}</button>
-                </form>
+                <a href="{{ route('my-courses') }}" class="rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-slate-50">{{ __('messages.nav.my_courses') }}</a>
+                <div class="md:hidden">
+                    <div class="my-1 border-t border-slate-100"></div>
+                    @if (auth()->user()->isAdmin())
+                        <a href="/admin" class="block rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-slate-50">{{ __('messages.nav.admin') }}</a>
+                    @endif
+                    <a href="{{ route('profile') }}" class="block rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-slate-50">{{ __('messages.nav.profile') }}</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full rounded-xl px-3 py-2.5 text-start text-sm font-semibold text-rose-600 transition hover:bg-rose-50">{{ __('messages.nav.logout') }}</button>
+                    </form>
+                </div>
             @else
-                <a href="{{ route('login') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.login') }}</a>
-                <a href="{{ route('register') }}" class="py-2 text-sm font-semibold text-brand-700">{{ __('messages.nav.register') }}</a>
+                <div class="mt-2 flex flex-col gap-2 border-t border-slate-100 pt-3 md:hidden">
+                    <a href="{{ route('login') }}" class="btn-outline w-full">{{ __('messages.nav.login') }}</a>
+                    <a href="{{ route('register') }}" class="btn-primary w-full">{{ __('messages.nav.register') }}</a>
+                </div>
             @endauth
         </div>
     </div>

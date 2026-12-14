@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Pages;
 
+use App\Actions\EnrollInFreeCourseAction;
 use App\Enums\LessonSource;
 use App\Models\Course;
 use App\Models\Lesson;
@@ -38,6 +39,13 @@ class Watch extends Component
         $this->course = $course;
         $this->enrolled = auth()->check() && auth()->user()->isEnrolledIn($course);
 
+        // A signed-in student opening a free course is enrolled on the spot, so
+        // it shows under "دوراتي" and their progress is tracked from lesson one.
+        if (! $this->enrolled && $course->is_free && auth()->check()) {
+            app(EnrollInFreeCourseAction::class)->execute(auth()->user(), $course);
+            $this->enrolled = true;
+        }
+
         // Default to the first lesson if none specified.
         $lesson ??= $course->lessons()->orderBy('order')->firstOrFail();
 
@@ -52,17 +60,31 @@ class Watch extends Component
     }
 
     /**
-     * Free preview lessons are watchable by anyone, including signed-out
-     * visitors. Every other lesson requires a signed-in user who either has a
-     * free course or is enrolled.
+     * No account is needed to watch free courses and free preview lessons —
+     * visitors can browse and watch first, and sign in only to save progress.
+     * Every other lesson of a paid course needs an enrollment.
      */
+    public function canAccess(Lesson $lesson): bool
+    {
+        return $lesson->is_preview || $this->course->is_free || $this->enrolled;
+    }
+
     protected function authorizeLesson(Lesson $lesson): void
     {
-        if ($lesson->is_preview) {
-            return;
-        }
+        abort_unless($this->canAccess($lesson), 403);
+    }
 
-        abort_unless(auth()->check() && ($this->course->is_free || $this->enrolled), 403);
+    /**
+     * Guest → login/register, then straight back to the lesson they were on.
+     */
+    public function signInToSave(string $to = 'login'): void
+    {
+        session()->put('url.intended', route('courses.watch', [
+            'course' => $this->course->slug,
+            'lesson' => $this->lesson->id,
+        ]));
+
+        $this->redirectRoute($to === 'register' ? 'register' : 'login', navigate: true);
     }
 
     public function selectLesson(Lesson $lesson): void

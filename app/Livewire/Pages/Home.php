@@ -2,11 +2,13 @@
 
 namespace App\Livewire\Pages;
 
+use App\Models\Announcement;
 use App\Models\Book;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\Setting;
+use App\Support\SiteSections;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -16,6 +18,11 @@ class Home extends Component
 {
     public function render(): View
     {
+        $showCourses = SiteSections::visible('courses');
+        $showBooks = SiteSections::visible('books');
+
+        $announcements = Announcement::query()->active()->ordered()->get();
+
         $featured = Course::query()
             ->published()
             ->with('category')
@@ -37,6 +44,9 @@ class Home extends Component
         $students = Setting::get('stat_students');
 
         return view('livewire.pages.home', [
+            'announcements' => $announcements,
+            'showCourses' => $showCourses,
+            'showBooks' => $showBooks,
             'featured' => $featured,
             'featuredBooks' => $featuredBooks,
             'coursesCount' => $courses !== null && $courses !== ''

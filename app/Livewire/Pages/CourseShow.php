@@ -34,15 +34,12 @@ class CourseShow extends Component
 
     public function enrollFree(EnrollInFreeCourseAction $action): void
     {
-        if (! auth()->check()) {
-            $this->redirectRoute('login', navigate: true);
-
-            return;
-        }
-
         abort_unless($this->course->is_free, 403);
 
-        $action->execute(auth()->user(), $this->course);
+        // Free courses need no account: guests go straight to the first lesson.
+        if (auth()->check()) {
+            $action->execute(auth()->user(), $this->course);
+        }
 
         $this->redirectToFirstLesson();
     }

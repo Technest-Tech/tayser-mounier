@@ -6,30 +6,45 @@
         <div class="pointer-events-none absolute -top-24 end-[-6rem] h-80 w-80 rounded-full bg-accent-500/20 blur-3xl"></div>
         <div class="pointer-events-none absolute bottom-[-8rem] start-[-4rem] h-96 w-96 rounded-full bg-brand-400/20 blur-3xl"></div>
 
-        <div class="container-app relative py-20 sm:py-28">
-            <div class="max-w-2xl">
-                <span class="eyebrow">
-                    <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent-400"></span>
-                    {{ \App\Models\Setting::get('hero_eyebrow', __('messages.home.eyebrow')) }}
-                </span>
+        <div @class([
+            'container-app relative',
+            'py-20 sm:py-28' => $announcements->isEmpty(),
+            'py-12 sm:py-20' => $announcements->isNotEmpty(),
+        ])>
+            <div @class(['grid items-center gap-10 lg:grid-cols-2 lg:gap-12' => $announcements->isNotEmpty()])>
+                <div class="max-w-2xl">
+                    <span class="eyebrow">
+                        <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent-400"></span>
+                        {{ \App\Models\Setting::get('hero_eyebrow', __('messages.home.eyebrow')) }}
+                    </span>
 
-                <h1 class="mt-6 py-2 text-4xl font-extrabold leading-[1.6] text-white sm:text-5xl">
-                    {{ \App\Models\Setting::get('hero_title', __('messages.home.hero_title')) }}
-                </h1>
-                <p class="mt-5 text-lg leading-relaxed text-brand-100">
-                    {{ \App\Models\Setting::get('hero_subtitle', __('messages.home.hero_subtitle')) }}
-                </p>
+                    <h1 class="mt-6 py-2 text-4xl font-extrabold leading-[1.6] text-white sm:text-5xl sm:leading-[1.4]">
+                        {{ \App\Models\Setting::get('hero_title', __('messages.home.hero_title')) }}
+                    </h1>
+                    <p class="mt-5 text-lg leading-relaxed text-brand-100">
+                        {{ \App\Models\Setting::get('hero_subtitle', __('messages.home.hero_subtitle')) }}
+                    </p>
 
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('courses.index') }}" class="btn-accent px-6 py-3 text-base shadow-lg shadow-accent-600/30">
-                        {{ \App\Models\Setting::get('hero_button_text', __('messages.home.browse_courses')) }}
-                    </a>
-                    @guest
-                        <a href="{{ route('register') }}" class="btn px-6 py-3 text-base bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20">
-                            {{ __('messages.nav.register') }}
-                        </a>
-                    @endguest
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        @if ($showCourses)
+                            <a href="{{ route('courses.index') }}" class="btn-accent px-6 py-3 text-base shadow-lg shadow-accent-600/30">
+                                {{ \App\Models\Setting::get('hero_button_text', __('messages.home.browse_courses')) }}
+                            </a>
+                        @endif
+                        @guest
+                            <a href="{{ route('register') }}" class="btn px-6 py-3 text-base bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20">
+                                {{ __('messages.nav.register') }}
+                            </a>
+                        @endguest
+                    </div>
                 </div>
+
+                {{-- Announcements ("نزل حديثاً…"): first thing on mobile, beside the welcome on desktop --}}
+                @if ($announcements->isNotEmpty())
+                    <div class="order-first lg:order-none">
+                        <x-home.announcements :items="$announcements" />
+                    </div>
+                @endif
             </div>
 
             {{-- Stats --}}
@@ -88,6 +103,7 @@
     </section>
 
     {{-- Featured --}}
+    @if ($showCourses)
     <section class="container-app pb-16">
         <div class="mb-8 flex items-end justify-between">
             <h2 class="text-2xl font-extrabold text-slate-900">{{ __('messages.home.featured') }}</h2>
@@ -108,8 +124,10 @@
             </div>
         @endif
     </section>
+    @endif
 
     {{-- Featured books --}}
+    @if ($showBooks)
     <section class="container-app pb-16">
         <div class="mb-8 flex items-end justify-between">
             <h2 class="text-2xl font-extrabold text-slate-900">{{ __('messages.home.featured_books') }}</h2>
@@ -130,8 +148,10 @@
             </div>
         @endif
     </section>
+    @endif
 
     {{-- CTA band --}}
+    @if ($showCourses)
     <section class="container-app pb-20">
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-brand-950 px-8 py-12 text-center sm:px-12 sm:py-16">
             <div class="absolute inset-0 bg-dots opacity-50"></div>
@@ -145,4 +165,5 @@
             </div>
         </div>
     </section>
+    @endif
 </div>

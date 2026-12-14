@@ -16,6 +16,8 @@ return [
         'price_outside' => 'outside Egypt',
         'free_badge' => 'Free',
         'login_to_enroll' => 'Log in to enroll',
+        'login_to_redeem' => 'Log in to redeem your code',
+        'no_login_needed' => 'No account needed to watch. Log in only if you want us to save your progress.',
     ],
     'watch' => [
         'lessons' => 'Lessons',
@@ -31,6 +33,10 @@ return [
         'pdf' => 'PDF document',
         'open_pdf' => 'Open in new tab',
         'no_content' => 'No content has been added to this lesson yet.',
+        'guest_note' => 'You are watching as a guest. Log in to save your progress and pick up where you left off.',
+        'guest_login' => 'Log in',
+        'guest_register' => 'Register',
+        'guest_quiz_note' => 'Log in to save your result and get the certificate.',
     ],
     'my' => [
         'title' => 'My Courses',

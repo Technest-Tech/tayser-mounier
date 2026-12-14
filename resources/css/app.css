@@ -119,6 +119,37 @@
     }
 }
 
+@layer components {
+    /* Rich text written in the admin editor (articles, biography) --------- */
+    .rich-content {
+        @apply text-base leading-loose text-slate-700 sm:text-lg sm:leading-loose;
+        overflow-wrap: anywhere;
+    }
+    .rich-content > * + * { @apply mt-5; }
+    .rich-content > :first-child { margin-top: 0 !important; }
+    .rich-content h1,
+    .rich-content h2 { @apply mt-10 text-2xl font-extrabold leading-snug text-slate-900; }
+    .rich-content h3 { @apply mt-8 text-xl font-extrabold leading-snug text-slate-900; }
+    .rich-content h4 { @apply mt-6 text-lg font-bold text-slate-900; }
+    .rich-content a { @apply font-semibold underline underline-offset-4; color: var(--brand-700); }
+    .rich-content strong { @apply font-bold text-slate-900; }
+    .rich-content ul { @apply list-disc space-y-2 ps-6; }
+    .rich-content ol { @apply list-decimal space-y-2 ps-6; }
+    .rich-content li::marker { color: var(--brand-600); }
+    .rich-content blockquote {
+        @apply rounded-e-xl border-s-4 py-3 pe-4 ps-5 text-slate-600;
+        border-color: var(--brand-500);
+        background-color: var(--brand-50);
+    }
+    .rich-content img,
+    .rich-content figure { @apply mx-auto rounded-2xl; }
+    .rich-content figcaption { @apply mt-2 text-center text-sm text-slate-500; }
+    .rich-content pre { @apply overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-slate-100; direction: ltr; }
+    .rich-content code { @apply rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em]; }
+    .rich-content pre code { @apply bg-transparent p-0; }
+    .rich-content hr { @apply my-10 border-slate-200; }
+}
+
 @layer utilities {
     .bg-dots {
         background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 0);

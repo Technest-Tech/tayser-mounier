@@ -139,6 +139,17 @@
                         </a>
                     </div>
 
+                    @guest
+                        {{-- Watching without an account is fine; signing in only adds saved progress. --}}
+                        <div class="flex max-w-md flex-col gap-2 rounded-xl bg-white/5 p-3 text-sm text-slate-300 ring-1 ring-white/10 sm:flex-row sm:items-center">
+                            <span class="flex-1 leading-relaxed">{{ __('courses.watch.guest_note') }}</span>
+                            <span class="flex shrink-0 gap-2">
+                                <button type="button" wire:click="signInToSave('login')" class="btn bg-brand-600 px-3 py-1.5 text-white hover:bg-brand-700">{{ __('courses.watch.guest_login') }}</button>
+                                <button type="button" wire:click="signInToSave('register')" class="btn bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20 hover:bg-white/20">{{ __('courses.watch.guest_register') }}</button>
+                            </span>
+                        </div>
+                    @endguest
+
                     @if ($enrolled)
                         <button
                             wire:click="markComplete"
@@ -249,6 +260,12 @@
                                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9a9.06 9.06 0 0 0-1.5.124m12-.124a9.06 9.06 0 0 1 1.5.124M9 16.5h6m-9 1.875a3.375 3.375 0 0 0 6.75 0V9.75a3.375 3.375 0 0 0-6.75 0v8.625Z"/><circle cx="12" cy="8.25" r="3.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                             {{ __('certificate.download') }}
                                         </a>
+                                    @endif
+                                @else
+                                    @if ($quizSubmitted)
+                                        <button type="button" wire:click="signInToSave('login')" class="ms-auto self-center text-sm font-semibold text-accent-400 hover:text-accent-500">
+                                            {{ __('courses.watch.guest_quiz_note') }}
+                                        </button>
                                     @endif
                                 @endauth
                             </div>
@@ -395,7 +412,7 @@
 
                 {{-- Prev / next --}}
                 <div class="mt-6 flex items-center justify-between gap-3">
-                    @if ($previous && ($previous->is_preview || $enrolled))
+                    @if ($previous && $this->canAccess($previous))
                         <button wire:click="selectLesson({{ $previous->id }})" class="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">
                             ‹ {{ __('courses.watch.previous') }}
                         </button>
@@ -403,7 +420,7 @@
                         <span></span>
                     @endif
 
-                    @if ($next && ($next->is_preview || $enrolled))
+                    @if ($next && $this->canAccess($next))
                         <button wire:click="selectLesson({{ $next->id }})" class="btn bg-brand-600 text-white hover:bg-brand-700">
                             {{ __('courses.watch.next') }} ›
                         </button>
@@ -416,7 +433,7 @@
                 <h2 class="px-2 pb-3 font-extrabold text-white">{{ __('courses.watch.lessons') }}</h2>
                 <ul class="space-y-1">
                     @foreach ($lessons as $i => $l)
-                        @php $locked = ! $course->is_free && ! $l->is_preview && ! $enrolled; @endphp
+                        @php $locked = ! $this->canAccess($l); @endphp
                         <li>
                             <button
                                 @if (! $locked) wire:click="selectLesson({{ $l->id }})" @endif

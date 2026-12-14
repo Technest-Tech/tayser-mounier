@@ -120,13 +120,14 @@
                             {{ __('courses.detail.continue_learning') }}
                         </a>
                     @elseif ($course->is_free)
-                        @auth
+                        @if ($lessons->isNotEmpty())
                             <button wire:click="enrollFree" class="btn-primary w-full">
                                 {{ __('courses.detail.enroll_free') }}
                             </button>
-                        @else
-                            <a href="{{ route('login') }}" class="btn-primary w-full">{{ __('courses.detail.login_to_enroll') }}</a>
-                        @endauth
+                            @guest
+                                <p class="text-center text-xs leading-relaxed text-slate-500">{{ __('courses.detail.no_login_needed') }}</p>
+                            @endguest
+                        @endif
                     @else
                         {{-- Paid: redeem a code --}}
                         @auth
@@ -154,7 +155,8 @@
                                 </div>
                             </div>
                         @else
-                            <a href="{{ route('login') }}" class="btn-primary w-full">{{ __('courses.detail.login_to_enroll') }}</a>
+                            {{-- Codes are tied to an account, so redeeming one needs a login. --}}
+                            <a href="{{ route('login') }}" class="btn-primary w-full">{{ __('courses.detail.login_to_redeem') }}</a>
                         @endauth
 
                         @if(config('services.whatsapp.number'))

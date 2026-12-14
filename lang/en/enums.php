@@ -21,6 +21,17 @@ return [
         'unused' => 'Unused',
         'redeemed' => 'Redeemed',
     ],
+    'announcement_media' => [
+        'none' => 'Text only',
+        'image' => 'Image',
+        'video' => 'Video (upload)',
+        'youtube' => 'YouTube video',
+    ],
+    'course_request_status' => [
+        'new' => 'New',
+        'contacted' => 'Contacted',
+        'closed' => 'Closed',
+    ],
     'enrollment_source' => [
         'free' => 'Free',
         'code' => 'Access code',

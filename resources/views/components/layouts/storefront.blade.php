@@ -23,6 +23,13 @@
 <body class="min-h-screen flex flex-col font-sans">
     <x-storefront.navbar />
 
+    @isset($hiddenSectionPreview)
+        {{-- Admin previewing a tab that is hidden from visitors. --}}
+        <div class="border-b border-amber-200 bg-amber-50">
+            <p class="container-app py-2.5 text-sm font-semibold text-amber-800">{{ __('pages.hidden_notice') }}</p>
+        </div>
+    @endisset
+
     <main class="flex-1">
         {{ $slot }}
     </main>
