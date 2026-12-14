@@ -9,7 +9,7 @@
         @if ($course->thumbnail)
             <img
                 src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($course->thumbnail) }}"
-                alt="{{ $course->title }}"
+                alt="{{ $course->localized('title') }}"
                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 loading="lazy"
             >
@@ -35,12 +35,12 @@
     <div class="flex flex-1 flex-col p-4">
         @if ($course->category)
             <span class="text-xs font-bold uppercase tracking-wide text-brand-600">
-                {{ $course->category->name }}
+                {{ $course->category->localized('name') }}
             </span>
         @endif
 
         <h3 class="mt-1 line-clamp-2 font-extrabold text-slate-900 group-hover:text-brand-700">
-            {{ $course->title }}
+            {{ $course->localized('title') }}
         </h3>
 
         <div class="mt-auto flex items-center justify-between pt-4">

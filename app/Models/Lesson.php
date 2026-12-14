@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\LessonSource;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,11 +12,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Lesson extends Model
 {
     use HasFactory;
+    use HasTranslations;
 
     protected $fillable = [
         'course_id',
         'section',
+        'section_en',
         'title',
+        'title_en',
         'source',
         'video_id',
         'audio_path',

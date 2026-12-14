@@ -27,6 +27,8 @@ return [
     'revoke_access' => 'إلغاء الوصول',
 
     // Common fields
+    'lang_en' => 'بالإنجليزية',
+    'translation_hint' => 'اتركه فارغاً لعرض النص العربي للزوار الإنجليز.',
     'name' => 'الاسم',
     'title' => 'العنوان',
     'slug' => 'الرابط (Slug)',

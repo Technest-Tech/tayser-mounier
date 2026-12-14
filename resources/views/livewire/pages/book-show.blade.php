@@ -1,12 +1,12 @@
-<div class="container-app py-10">
-    <div class="grid gap-10 lg:grid-cols-[1fr_360px]">
+<div class="container-app py-8 sm:py-10">
+    <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[1fr_360px] lg:gap-10">
         {{-- Main --}}
-        <div>
+        <div class="order-last lg:order-none">
             <nav class="mb-4 text-sm text-slate-500">
                 <a href="{{ route('books.index') }}" class="hover:text-brand-700">{{ __('books.title') }}</a>
                 @if ($book->category)
                     <span class="px-1">/</span>
-                    <span>{{ $book->category->name }}</span>
+                    <span>{{ $book->category->localized('name') }}</span>
                 @endif
             </nav>
 
@@ -21,10 +21,10 @@
                 @endif
             </div>
 
-            <h1 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">{{ $book->title }}</h1>
+            <h1 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">{{ $book->localized('title') }}</h1>
 
             @if ($book->author)
-                <p class="mt-2 text-slate-500">{{ __('books.detail.by', ['author' => $book->author]) }}</p>
+                <p class="mt-2 text-slate-500">{{ __('books.detail.by', ['author' => $book->localized('author')]) }}</p>
             @endif
 
             {{-- About --}}
@@ -32,7 +32,7 @@
                 <section class="mt-8">
                     <h2 class="text-xl font-extrabold text-slate-900">{{ __('books.detail.about') }}</h2>
                     <div class="prose prose-slate mt-3 max-w-none whitespace-pre-line text-slate-600">
-                        {{ $book->description }}
+                        {{ $book->localized('description') }}
                     </div>
                 </section>
             @endif
@@ -47,7 +47,7 @@
                         <iframe
                             src="{{ route('books.preview', $book) }}#toolbar=0"
                             class="h-[70vh] w-full"
-                            title="{{ $book->title }}"
+                            title="{{ $book->localized('title') }}"
                             loading="lazy"
                         ></iframe>
                     </div>
@@ -56,14 +56,14 @@
         </div>
 
         {{-- Sidebar / action card --}}
-        <aside class="lg:sticky lg:top-24 lg:self-start">
+        <aside class="order-first lg:order-none lg:sticky lg:top-24 lg:self-start">
             <div class="card overflow-hidden">
                 {{-- Cover --}}
                 <div class="aspect-[3/4] w-full bg-gradient-to-br from-brand-500 to-brand-800">
                     @if ($book->cover)
                         <img
                             src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($book->cover) }}"
-                            alt="{{ $book->title }}"
+                            alt="{{ $book->localized('title') }}"
                             class="h-full w-full object-cover"
                         >
                     @endif
@@ -93,7 +93,7 @@
                         {{-- Paid book: buy via WhatsApp, free sample to read/download --}}
                         @if (config('services.whatsapp.number'))
                             <a
-                                href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode(__('books.detail.whatsapp_message', ['title' => $book->title])) }}"
+                                href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode(__('books.detail.whatsapp_message', ['title' => $book->localized('title')])) }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style="background-color:#25D366"

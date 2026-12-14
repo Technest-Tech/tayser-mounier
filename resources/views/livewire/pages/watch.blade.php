@@ -1,8 +1,10 @@
 <div class="bg-slate-900">
-    <div class="container-app py-6">
-        <div class="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div class="container-app py-4 sm:py-6">
+        <div class="grid gap-5 lg:grid-cols-[1fr_340px] lg:gap-6">
             {{-- Player + content --}}
-            <div>
+            {{-- min-w-0: without it the auto grid track sizes to the content's
+                 min-content width, which the nowrap lesson titles blow past. --}}
+            <div class="min-w-0">
                 @if ($lesson->hasVideo())
                 <div class="overflow-hidden rounded-2xl bg-black shadow-card-hover">
                     <div class="aspect-video w-full">
@@ -66,7 +68,7 @@
                                     x-show="started"
                                     x-cloak
                                     dir="ltr"
-                                    class="absolute inset-x-0 bottom-0 z-20 flex items-center gap-3 bg-gradient-to-t from-black/80 to-transparent px-4 pb-2 pt-8 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                                    class="absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 bg-gradient-to-t from-black/80 to-transparent px-2 pb-2 pt-8 text-white opacity-0 transition-opacity group-hover:opacity-100 sm:gap-3 sm:px-4"
                                     :class="{ 'opacity-100': !playing }"
                                 >
                                     <button type="button" @click="toggle()" class="shrink-0" aria-label="Play / pause">
@@ -133,9 +135,9 @@
                         @if ($lesson->is_preview)
                             <span class="badge bg-emerald-500/20 text-emerald-300">{{ __('courses.watch.preview_lesson') }}</span>
                         @endif
-                        <h1 class="mt-2 text-2xl font-extrabold text-white">{{ $lesson->title }}</h1>
+                        <h1 class="mt-2 text-2xl font-extrabold text-white">{{ $lesson->localized('title') }}</h1>
                         <a href="{{ route('courses.show', $course) }}" class="mt-1 inline-block text-sm text-slate-400 hover:text-white">
-                            {{ $course->title }}
+                            {{ $course->localized('title') }}
                         </a>
                     </div>
 
@@ -204,7 +206,7 @@
                                 src="{{ route('lessons.pdf', [$course, $lesson]) }}#toolbar=0"
                                 class="h-full w-full"
                                 loading="lazy"
-                                title="{{ $lesson->title }}"
+                                title="{{ $lesson->localized('title') }}"
                             ></iframe>
                         </div>
                     </div>
@@ -220,9 +222,9 @@
                 {{-- Lesson quiz / exam --}}
                 @if ($questions->isNotEmpty())
                     <div class="mt-8" wire:key="quiz-{{ $lesson->id }}">
-                        <div class="rounded-2xl bg-slate-800/60 p-6 ring-1 ring-white/10">
+                        <div class="rounded-2xl bg-slate-800/60 p-4 ring-1 ring-white/10 sm:p-6">
                             {{-- Header --}}
-                            <div class="flex items-start gap-3">
+                            <div class="flex flex-wrap items-start gap-3">
                                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500/20 text-brand-300">
                                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"/></svg>
                                 </span>
@@ -261,7 +263,7 @@
                                             <span class="text-xs font-bold text-brand-300">
                                                 {{ __('quiz.question_num', ['num' => $qi + 1, 'total' => $questions->count()]) }}
                                             </span>
-                                            <p class="mt-1 text-base font-bold text-white">{{ $q->question }}</p>
+                                            <p class="mt-1 text-base font-bold text-white">{{ $q->localized('question') }}</p>
 
                                             <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
                                                 @foreach ($q->options as $opt)
@@ -284,7 +286,7 @@
                                                                 <span class="h-2 w-2 rounded-full bg-white"></span>
                                                             @endif
                                                         </span>
-                                                        <span class="flex-1">{{ $opt->text }}</span>
+                                                        <span class="flex-1">{{ $opt->localized('text') }}</span>
                                                     </button>
                                                 @endforeach
                                             </div>
@@ -344,7 +346,7 @@
                                         <div class="rounded-xl bg-slate-900/50 p-5">
                                             <div class="flex items-start justify-between gap-3">
                                                 <p class="text-base font-bold text-white">
-                                                    <span class="text-slate-400">{{ $qi + 1 }}.</span> {{ $q->question }}
+                                                    <span class="text-slate-400">{{ $qi + 1 }}.</span> {{ $q->localized('question') }}
                                                 </p>
                                                 <span @class([
                                                     'badge shrink-0',
@@ -370,7 +372,7 @@
                                                         <span class="shrink-0 font-bold">
                                                             @if ($optCorrect) ✓ @elseif ($optChosen) ✕ @else • @endif
                                                         </span>
-                                                        <span class="flex-1 font-semibold">{{ $opt->text }}</span>
+                                                        <span class="flex-1 font-semibold">{{ $opt->localized('text') }}</span>
                                                         @if ($optChosen)
                                                             <span class="shrink-0 text-xs font-bold opacity-80">{{ __('quiz.your_answer') }}</span>
                                                         @elseif ($optCorrect)
@@ -412,7 +414,7 @@
             </div>
 
             {{-- Lesson list --}}
-            <aside class="rounded-2xl bg-slate-800/60 p-4">
+            <aside class="min-w-0 rounded-2xl bg-slate-800/60 p-4">
                 <h2 class="px-2 pb-3 font-extrabold text-white">{{ __('courses.watch.lessons') }}</h2>
                 <ul class="space-y-1">
                     @foreach ($lessons as $i => $l)
@@ -437,7 +439,7 @@
                                         {{ $i + 1 }}
                                     @endif
                                 </span>
-                                <span class="flex-1 truncate text-sm font-semibold">{{ $l->title }}</span>
+                                <span class="flex-1 truncate text-sm font-semibold">{{ $l->localized('title') }}</span>
                                 @if (! $course->is_free && $l->is_preview)
                                     <span class="text-[10px] font-bold uppercase text-emerald-400">{{ __('courses.detail.preview') }}</span>
                                 @endif

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,10 +11,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class LessonQuestion extends Model
 {
     use HasFactory;
+    use HasTranslations;
 
     protected $fillable = [
         'lesson_id',
         'question',
+        'question_en',
         'order',
     ];
 

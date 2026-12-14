@@ -2,19 +2,19 @@
     x-data="{ open: false }"
     class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur"
 >
-    <nav class="container-app flex h-24 items-center justify-between gap-4">
+    <nav class="container-app flex h-20 items-center justify-between gap-3 sm:h-24 sm:gap-4">
         {{-- Brand --}}
         @php
             $siteLogo  = \App\Models\Setting::get('site_logo');
-            $siteTitle = \App\Models\Setting::get('site_title', __('messages.app_name'));
+            $siteTitle = \App\Models\Setting::getLocalized('site_title', __('messages.app_name'));
         @endphp
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+        <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5">
             @if ($siteLogo)
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogo) }}" alt="{{ $siteTitle }}" class="h-16 w-16 rounded-lg object-contain">
+                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogo) }}" alt="{{ $siteTitle }}" class="h-12 w-12 shrink-0 rounded-lg object-contain sm:h-16 sm:w-16">
             @else
-                <span class="brand-mark h-16 w-16 text-2xl">ت</span>
+                <span class="brand-mark h-12 w-12 shrink-0 text-xl sm:h-16 sm:w-16 sm:text-2xl">ت</span>
             @endif
-            <span class="text-xl font-extrabold tracking-tight text-slate-900">{{ $siteTitle }}</span>
+            <span class="truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">{{ $siteTitle }}</span>
         </a>
 
         {{-- Desktop links --}}
@@ -28,7 +28,7 @@
         </div>
 
         {{-- Right side --}}
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1 sm:gap-2">
             <x-locale-switcher />
 
             @auth
@@ -68,24 +68,37 @@
     </nav>
 
     {{-- Mobile menu --}}
-    <div x-show="open" x-cloak class="border-t border-slate-200 bg-white md:hidden">
-        <div class="container-app flex flex-col py-2">
-            <a href="{{ route('home') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.home') }}</a>
-            <a href="{{ route('courses.index') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.courses') }}</a>
-            <a href="{{ route('books.index') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.books') }}</a>
+    <div
+        x-show="open"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="-translate-y-2 opacity-0"
+        x-transition:enter-end="translate-y-0 opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="translate-y-0 opacity-100"
+        x-transition:leave-end="-translate-y-2 opacity-0"
+        class="border-t border-slate-200 bg-white shadow-lg md:hidden"
+        @click.outside="open = false"
+    >
+        <div class="container-app flex flex-col gap-1 py-3">
+            <a href="{{ route('home') }}" @click="open = false" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">{{ __('messages.nav.home') }}</a>
+            <a href="{{ route('courses.index') }}" @click="open = false" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">{{ __('messages.nav.courses') }}</a>
+            <a href="{{ route('books.index') }}" @click="open = false" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">{{ __('messages.nav.books') }}</a>
             @auth
-                <a href="{{ route('my-courses') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.my_courses') }}</a>
+                <a href="{{ route('my-courses') }}" @click="open = false" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">{{ __('messages.nav.my_courses') }}</a>
                 @if (auth()->user()->isAdmin())
-                    <a href="/admin" class="py-2 text-sm font-semibold">{{ __('messages.nav.admin') }}</a>
+                    <a href="/admin" @click="open = false" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">{{ __('messages.nav.admin') }}</a>
                 @endif
-                <a href="{{ route('profile') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.profile') }}</a>
+                <a href="{{ route('profile') }}" @click="open = false" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">{{ __('messages.nav.profile') }}</a>
+                <div class="my-1 border-t border-slate-100"></div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="py-2 text-start text-sm font-semibold text-rose-600">{{ __('messages.nav.logout') }}</button>
+                    <button type="submit" class="w-full rounded-xl px-3 py-2.5 text-start text-sm font-semibold text-rose-600 transition hover:bg-rose-50">{{ __('messages.nav.logout') }}</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="py-2 text-sm font-semibold">{{ __('messages.nav.login') }}</a>
-                <a href="{{ route('register') }}" class="py-2 text-sm font-semibold text-brand-700">{{ __('messages.nav.register') }}</a>
+                <div class="my-1 border-t border-slate-100"></div>
+                <a href="{{ route('login') }}" @click="open = false" class="btn-outline w-full">{{ __('messages.nav.login') }}</a>
+                <a href="{{ route('register') }}" @click="open = false" class="btn-primary w-full">{{ __('messages.nav.register') }}</a>
             @endauth
         </div>
     </div>

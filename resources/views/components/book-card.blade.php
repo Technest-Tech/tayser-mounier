@@ -9,7 +9,7 @@
         @if ($book->cover)
             <img
                 src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($book->cover) }}"
-                alt="{{ $book->title }}"
+                alt="{{ $book->localized('title') }}"
                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 loading="lazy"
             >
@@ -34,16 +34,16 @@
     <div class="flex flex-1 flex-col p-4">
         @if ($book->category)
             <span class="text-xs font-bold uppercase tracking-wide text-brand-600">
-                {{ $book->category->name }}
+                {{ $book->category->localized('name') }}
             </span>
         @endif
 
         <h3 class="mt-1 line-clamp-2 font-extrabold text-slate-900 group-hover:text-brand-700">
-            {{ $book->title }}
+            {{ $book->localized('title') }}
         </h3>
 
         @if ($book->author)
-            <span class="mt-1 text-sm text-slate-500">{{ __('books.detail.by', ['author' => $book->author]) }}</span>
+            <span class="mt-1 text-sm text-slate-500">{{ __('books.detail.by', ['author' => $book->localized('author')]) }}</span>
         @endif
 
         <div class="mt-auto flex items-center justify-between pt-4">

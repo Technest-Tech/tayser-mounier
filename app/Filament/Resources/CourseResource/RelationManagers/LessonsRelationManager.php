@@ -29,9 +29,20 @@ class LessonsRelationManager extends RelationManager
                 ->maxLength(255)
                 ->columnSpanFull(),
 
+            Forms\Components\TextInput::make('title_en')
+                ->label(__('admin.title').' ('.__('admin.lang_en').')')
+                ->helperText(__('admin.translation_hint'))
+                ->maxLength(255)
+                ->columnSpanFull(),
+
             Forms\Components\TextInput::make('section')
                 ->label(__('admin.section'))
                 ->helperText(__('admin.section_hint'))
+                ->maxLength(255),
+
+            Forms\Components\TextInput::make('section_en')
+                ->label(__('admin.section').' ('.__('admin.lang_en').')')
+                ->helperText(__('admin.translation_hint'))
                 ->maxLength(255),
 
             Forms\Components\TextInput::make('order')
@@ -121,6 +132,12 @@ class LessonsRelationManager extends RelationManager
                                 ->maxLength(500)
                                 ->columnSpanFull(),
 
+                            Forms\Components\TextInput::make('question_en')
+                                ->label(__('admin.question_text').' ('.__('admin.lang_en').')')
+                                ->helperText(__('admin.translation_hint'))
+                                ->maxLength(500)
+                                ->columnSpanFull(),
+
                             Forms\Components\Repeater::make('options')
                                 ->label(__('admin.options'))
                                 ->addActionLabel(__('admin.add_option'))
@@ -132,6 +149,10 @@ class LessonsRelationManager extends RelationManager
                                     Forms\Components\TextInput::make('text')
                                         ->label(__('admin.option_text'))
                                         ->required()
+                                        ->maxLength(255),
+
+                                    Forms\Components\TextInput::make('text_en')
+                                        ->label(__('admin.option_text').' ('.__('admin.lang_en').')')
                                         ->maxLength(255),
 
                                     Forms\Components\Toggle::make('is_correct')
@@ -299,9 +320,11 @@ class LessonsRelationManager extends RelationManager
         $data['questions'] = $record->questions()->with('options')->get()
             ->map(fn (\App\Models\LessonQuestion $q): array => [
                 'question' => $q->question,
+                'question_en' => $q->question_en,
                 'options' => $q->options
                     ->map(fn (\App\Models\LessonQuestionOption $o): array => [
                         'text' => $o->text,
+                        'text_en' => $o->text_en,
                         'is_correct' => $o->is_correct,
                     ])
                     ->all(),
@@ -322,12 +345,14 @@ class LessonsRelationManager extends RelationManager
         foreach (array_values($data['questions'] ?? []) as $qOrder => $question) {
             $created = $record->questions()->create([
                 'question' => $question['question'] ?? '',
+                'question_en' => $question['question_en'] ?? null,
                 'order' => $qOrder,
             ]);
 
             foreach (array_values($question['options'] ?? []) as $oOrder => $option) {
                 $created->options()->create([
                     'text' => $option['text'] ?? '',
+                    'text_en' => $option['text_en'] ?? null,
                     'is_correct' => (bool) ($option['is_correct'] ?? false),
                     'order' => $oOrder,
                 ]);

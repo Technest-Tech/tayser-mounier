@@ -41,8 +41,29 @@ class BookResource extends Resource
                         ->maxLength(255)
                         ->columnSpanFull(),
 
+                    Forms\Components\TextInput::make('title_en')
+                        ->label(__('admin.title').' ('.__('admin.lang_en').')')
+                        ->helperText(__('admin.translation_hint'))
+                        ->maxLength(255)
+                        ->columnSpanFull(),
+
+                    Forms\Components\TextInput::make('author')
+                        ->label(__('admin.author'))
+                        ->maxLength(255),
+
+                    Forms\Components\TextInput::make('author_en')
+                        ->label(__('admin.author').' ('.__('admin.lang_en').')')
+                        ->helperText(__('admin.translation_hint'))
+                        ->maxLength(255),
+
                     Forms\Components\Textarea::make('description')
                         ->label(__('admin.description'))
+                        ->rows(5)
+                        ->columnSpanFull(),
+
+                    Forms\Components\Textarea::make('description_en')
+                        ->label(__('admin.description').' ('.__('admin.lang_en').')')
+                        ->helperText(__('admin.translation_hint'))
                         ->rows(5)
                         ->columnSpanFull(),
 

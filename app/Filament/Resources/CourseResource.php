@@ -42,6 +42,12 @@ class CourseResource extends Resource
                         ->maxLength(255)
                         ->columnSpanFull(),
 
+                    Forms\Components\TextInput::make('title_en')
+                        ->label(__('admin.title').' ('.__('admin.lang_en').')')
+                        ->helperText(__('admin.translation_hint'))
+                        ->maxLength(255)
+                        ->columnSpanFull(),
+
                     Forms\Components\TextInput::make('slug')
                         ->label(__('admin.slug'))
                         ->helperText(__('admin.slug_hint'))
@@ -53,11 +59,21 @@ class CourseResource extends Resource
                         ->searchable()
                         ->preload()
                         ->createOptionForm([
-                            Forms\Components\TextInput::make('name')->required(),
+                            Forms\Components\TextInput::make('name')
+                                ->label(__('admin.name'))
+                                ->required(),
+                            Forms\Components\TextInput::make('name_en')
+                                ->label(__('admin.name').' ('.__('admin.lang_en').')'),
                         ]),
 
                     Forms\Components\Textarea::make('description')
                         ->label(__('admin.description'))
+                        ->rows(5)
+                        ->columnSpanFull(),
+
+                    Forms\Components\Textarea::make('description_en')
+                        ->label(__('admin.description').' ('.__('admin.lang_en').')')
+                        ->helperText(__('admin.translation_hint'))
                         ->rows(5)
                         ->columnSpanFull(),
 
